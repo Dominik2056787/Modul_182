@@ -24,7 +24,8 @@ docker exec -it metasploitable2 /bin/bash   # im Ziel die Dienste starten
 docker exec -it kalibox /bin/bash            # danach arbeite ich im Kali-Container
 ```
 
-📷 `![docker ps](screenshots/01_docker_ps.png)`
+<img width="1890" height="834" alt="image" src="https://github.com/user-attachments/assets/52741553-ccd2-44a6-b56a-0b9bf84d74fa" />
+
 
 ### Ziel 1: Kommen Kali und Metasploitable zusammen?
 
@@ -43,7 +44,8 @@ PING metasploitable2 (172.16.17.2) 56(84) bytes of data.
 
 Kein einziges Paket verloren – die beiden reden also sauber miteinander.
 
-📷 `![ping](screenshots/02_ping.png)`
+<img width="1443" height="249" alt="image" src="https://github.com/user-attachments/assets/22747535-31e9-451b-9743-1370136221b6" />
+
 
 ### Ziel 2: Hängt das Ziel am Internet?
 
@@ -63,7 +65,8 @@ nmap -sn 172.16.17.0/24
 
 Damit habe ich die Live-Hosts im Lab gefunden – wie erwartet Gateway, Kali und Metasploitable.
 
-📷 `![host discovery](screenshots/03_nmap_sn.png)`
+<img width="1149" height="309" alt="image" src="https://github.com/user-attachments/assets/f05eeecf-0a27-4569-902b-2576426d939f" />
+
 
 ### Alle Ports absuchen (TCP-SYN-Scan)
 
@@ -73,7 +76,8 @@ nmap -sS -p- 172.16.17.2
 
 Ich habe einen SYN-Scan genutzt. Der gilt als „stealthy", weil er den TCP-Handshake nie ganz abschliesst: Es wird nur ein SYN geschickt, auf das SYN-ACK antwortet der Scanner aber nicht mehr mit dem finalen ACK. Mit `-p-` schaue ich mir alle 65535 Ports an statt nur die üblichen 1000.
 
-📷 `![syn scan](screenshots/04_nmap_sS.png)`
+<img width="1135" height="820" alt="image" src="https://github.com/user-attachments/assets/a23b24dd-0af1-4c36-b935-e82f84d387df" />
+
 
 ### Welche Dienste in welcher Version? (das Herzstück)
 
@@ -105,7 +109,8 @@ Hier wird's interessant – mit `-sV` bekomme ich zu jedem offenen Port den Dien
 
 Schon beim Überfliegen sieht man: lauter alte Versionen. Ein gefundenes Fressen.
 
-📷 `![service scan](screenshots/05_nmap_sV.png)`
+<img width="796" height="489" alt="image" src="https://github.com/user-attachments/assets/9e0c0b69-7467-4d5b-9948-c414bdce590b" />
+
 
 Eine Sache noch: Die OS-Erkennung (`nmap -O`) habe ich weggelassen bzw. sie ist in der Docker-Variante nicht aussagekräftig, weil sich der Container den Kernel mit dem Host teilt. Für die Dienst-Versionen spielt das keine Rolle.
 
@@ -124,7 +129,8 @@ nmap -sU --top-ports 50 172.16.17.2
 | 137/udp | netbios-ns |
 | 138/udp | netbios-dgm (open\|filtered) |
 
-📷 `![udp scan](screenshots/06_nmap_sU.png)`
+<img width="765" height="224" alt="image" src="https://github.com/user-attachments/assets/a5e239a0-89fc-4436-a53f-16c05aa99525" />
+
 
 ---
 
@@ -175,7 +181,8 @@ victim
 
 Und da ist er – `uid=0(root)`. Ich habe also vollen Root-Zugriff auf dem Zielsystem.
 
-📷 `![root shell](screenshots/07_exploit_root.png)`
+<img width="1057" height="404" alt="image" src="https://github.com/user-attachments/assets/9cc41795-de8c-4f29-ba2c-e48a110092f5" />
+
 
 Die vsftpd-Backdoor (Variante A) habe ich auch noch ausprobiert. Metasploit erkennt die Schwachstelle am Banner (`220 (vsFTPd 2.3.4)` → „Backdoor has been spawned!"), aber eine stabile Shell kam in der Docker-Variante nicht zustande. Darum ist UnrealIRCd mein „richtiger" Exploit geworden.
 
